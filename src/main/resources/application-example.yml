@@ -10,3 +10,8 @@ spring:
 
 server:
   port: 8080 		
+
+
+jwt:
+  secret: create your own secret key
+  expiration: time in millisecond
