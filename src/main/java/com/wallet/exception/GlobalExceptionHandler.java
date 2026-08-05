@@ -14,4 +14,12 @@ public class GlobalExceptionHandler {
 	public ResponseEntity<ApiResponse<Void>> handlerResourceNotFoundException(ResourceNotFoundException e){		
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.responseCreated(e.getMessage(), null));
 	}
+	
+	@ExceptionHandler(BadRequestException.class)
+	public ResponseEntity<ApiResponse<Void>> handleBadRequestException(BadRequestException e) {
+
+	    return ResponseEntity
+	            .status(HttpStatus.BAD_REQUEST)
+	            .body(ApiResponse.responseCreated(e.getMessage(), null));
+	}
 }

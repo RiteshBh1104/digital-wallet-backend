@@ -52,12 +52,12 @@ public class AuthServiceImpl implements AuthService {
 	@Override
 	public RegisterResponse register(UserRegisterRequest userRegisterRequest) {
 		
-		if(userRepository.existsByEmail(userRegisterRequest.getEmail()))
+		if(userRepository.existsByEmailAndEnabledTrue(userRegisterRequest.getEmail()))
 		{
 			throw new ResourceAlreadyExistException("Email Id already exist...");
 		}
 		
-		if(userRepository.existsByPhone(userRegisterRequest.getPhone()))
+		if(userRepository.existsByPhoneAndEnabledTrue(userRegisterRequest.getPhone()))
 		{
 			throw new ResourceAlreadyExistException("Phone Number already exist...");
 		}

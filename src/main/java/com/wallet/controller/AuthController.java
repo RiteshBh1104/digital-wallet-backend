@@ -42,7 +42,7 @@ public class AuthController {
 		System.out.println("Login request reached");
 		LoginResponse loginResponse = authService.login(userLoginRequest);
 		ApiResponse<LoginResponse> api = ApiResponse.responseCreated("User Found ", loginResponse);
-		return ResponseEntity.status(HttpStatusCode.valueOf(201)).body(api);
+		return ResponseEntity.status(HttpStatusCode.valueOf(200)).body(api);
 	}
 	
 	

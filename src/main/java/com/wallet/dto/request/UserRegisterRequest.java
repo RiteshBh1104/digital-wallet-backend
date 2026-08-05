@@ -4,7 +4,6 @@ import java.util.List;
 
 import com.wallet.enums.Gender;
 
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -51,7 +50,6 @@ public class UserRegisterRequest {
     @NotNull(message = "Gender is required")
     private Gender gender;
 
-    @Valid
     @NotEmpty(message = "At least one address is required")
     private List<AddressRequest> addresses;
 }
