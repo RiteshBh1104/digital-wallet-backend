@@ -48,6 +48,18 @@ Completed:
 - Custom UserDetailsService implementation
 - Authentication and authorization flow
 
+### Day 3: User Management Module
+
+Completed:
+
+- Get current user profile
+- Update user profile details
+- Soft delete user account
+- Search users
+- Pagination and sorting for user listing
+- Secured user-specific operations using JWT authentication
+- DTO-based request and response handling
+
 ---
 
 ## Entities
@@ -80,84 +92,3 @@ src
                 ├── repository
                 └── service
                     └── impl
-```
-
----
-
-## Authentication Flow
-
-```text
-Client Request
-       │
-       ▼
-AuthController
-       │
-       ▼
-AuthService
-       │
-       ▼
-AuthenticationManager
-       │
-       ▼
-DaoAuthenticationProvider
-       │
-       ▼
-UserDetailsService
-       │
-       ▼
-PostgreSQL Database
-       │
-       ▼
-JWT Generation
-       │
-       ▼
-Response Sent To Client
-```
-
----
-
-## Implemented Features
-
-- ✅ User registration
-- ✅ User login
-- ✅ User logout
-- ✅ JWT authentication
-- ✅ Password encryption using BCrypt
-- ✅ Exception handling
-- ✅ Entity mapping using MapStruct
-
----
-
-## Upcoming Features
-
-- KYC verification
-- Wallet creation and management
-- Wallet-to-wallet money transfer
-- Transaction history
-- Beneficiary management
-- QR-based payments
-- Notifications
-
----
-
-## API Endpoints
-
-### Authentication APIs
-
-| Method | Endpoint             | Description      |
-| ------ | -------------------- | ---------------- |
-| POST   | `/api/auth/register` | Register a user  |
-| POST   | `/api/auth/login`    | Authenticate user |
-| POST   | `/api/auth/logout`   | Logout user      |
-
----
-
-## Author
-
-**Ritesh Bhardwaj**
-
-GitHub: https://github.com/RiteshBh1104
-
-LinkedIn: https://www.linkedin.com/in/riteshbhardwaj1104/
-
----
