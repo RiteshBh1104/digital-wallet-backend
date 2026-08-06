@@ -60,6 +60,17 @@ Completed:
 - Secured user-specific operations using JWT authentication
 - DTO-based request and response handling
 
+### Day 4: KYC Verification Module
+
+Completed:
+
+- KYC submission functionality
+- KYC details management
+- KYC status tracking
+- KYC verification workflow
+- DTO-based request and response handling
+- Entity relationship mapping for KYC module
+- Validation handling for KYC data
 ---
 
 ## Entities
