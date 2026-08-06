@@ -7,8 +7,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.wallet.dto.request.UserLoginRequest;
-import com.wallet.dto.request.UserRegisterRequest;
+import com.wallet.dto.request.UserRequest.UserLoginRequest;
+import com.wallet.dto.request.UserRequest.UserRegisterRequest;
 import com.wallet.dto.response.ApiResponse;
 import com.wallet.dto.response.LoginResponse;
 import com.wallet.dto.response.LogoutResponse;

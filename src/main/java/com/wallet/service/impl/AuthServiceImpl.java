@@ -13,8 +13,8 @@ import org.springframework.validation.annotation.Validated;
 
 import com.wallet.config.JwtService;
 import com.wallet.dto.request.AddressRequest;
-import com.wallet.dto.request.UserLoginRequest;
-import com.wallet.dto.request.UserRegisterRequest;
+import com.wallet.dto.request.UserRequest.UserLoginRequest;
+import com.wallet.dto.request.UserRequest.UserRegisterRequest;
 import com.wallet.dto.response.LoginResponse;
 import com.wallet.dto.response.LogoutResponse;
 import com.wallet.dto.response.RegisterResponse;

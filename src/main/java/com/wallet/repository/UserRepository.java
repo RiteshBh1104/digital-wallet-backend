@@ -23,24 +23,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
 	Optional<User> findByPhoneAndEnabledTrue(String phone);
 
-	Page<User> findByEnabledTrue(Pageable pageable);
-
 	Page<User> findByFirstName(String search, Pageable pageable);
 
-	@Query("""
-			SELECT u
-			FROM User u
-			WHERE u.enabled = true
-			  AND (
-			       LOWER(u.firstName) LIKE LOWER(CONCAT('%', :search, '%'))
-			    OR LOWER(u.lastName)  LIKE LOWER(CONCAT('%', :search, '%'))
-			    OR LOWER(u.email)     LIKE LOWER(CONCAT('%', :search, '%'))
-			    OR LOWER(u.phone)     LIKE LOWER(CONCAT('%', :search, '%'))
-			  )
-			""")
-	Page<User> searchUsers(
-			@Param("search") String search,
-			Pageable pageable
-	);
 
 }

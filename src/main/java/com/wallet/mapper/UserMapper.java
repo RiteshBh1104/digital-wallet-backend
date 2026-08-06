@@ -5,7 +5,7 @@ import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-import com.wallet.dto.request.UserRegisterRequest;
+import com.wallet.dto.request.UserRequest.UserRegisterRequest;
 import com.wallet.dto.response.UserResponse.UserProfileResponse;
 import com.wallet.dto.response.UserResponse.UserSummaryResponse;
 import com.wallet.entity.User;

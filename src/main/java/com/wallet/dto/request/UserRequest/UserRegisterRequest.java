@@ -1,7 +1,8 @@
-package com.wallet.dto.request;
+package com.wallet.dto.request.UserRequest;
 
 import java.util.List;
 
+import com.wallet.dto.request.AddressRequest;
 import com.wallet.enums.Gender;
 
 import jakarta.validation.constraints.Email;

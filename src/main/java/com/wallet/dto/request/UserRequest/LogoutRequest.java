@@ -1,4 +1,4 @@
-package com.wallet.dto.request;
+package com.wallet.dto.request.UserRequest;
 
 import lombok.Getter;
 import lombok.Setter;

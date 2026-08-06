@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.wallet.dto.request.UpdateUserRequest;
+import com.wallet.dto.request.UserRequest.UpdateUserRequest;
 import com.wallet.dto.response.ApiResponse;
 import com.wallet.dto.response.UserResponse.UserProfileResponse;
 import com.wallet.dto.response.UserResponse.UserSummaryResponse;
@@ -82,18 +82,6 @@ public class UserController {
     }
     
     
-    @GetMapping("/getAllProfiles")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<ApiResponse<List<UserSummaryResponse>>> getAllProfile(
-    		@RequestParam(required = false, defaultValue = "0") int pageNo,
-    		@RequestParam(required = false, defaultValue = "2") int pageSize,
-    		@RequestParam(required = false, defaultValue = "id") String sortBy,
-    		@RequestParam(required = false, defaultValue = "ASC") String sortDir,
-    		@RequestParam(required = false) String search)
-    {
-    	List<UserSummaryResponse> userSummaryResponseList =  userService.getAllProfile(pageNo,pageSize,sortBy,sortDir,search);
-    	return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.responseCreated("List of Users", userSummaryResponseList));
-    }   
     
     @GetMapping("/test")
     public String test() {

@@ -29,10 +29,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                     FilterChain filterChain)
             throws ServletException, IOException {
 
-    	
+    	System.out.println("Request URI = " + request.getRequestURI());
     	// Step 1 : Read Authorization Header
     	String authHeader = request.getHeader("Authorization");
-
+    	System.out.println("Header = " + authHeader);
+    	
     	// Step 2 : Validate Header
     	if (authHeader == null || !authHeader.startsWith("Bearer ")) {
     	    filterChain.doFilter(request, response);
@@ -41,10 +42,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     	// Step 3 : Extract JWT Token
     	String jwt = authHeader.substring(7);
-
+    	System.out.println("JWT = " + jwt);
+    	
     	// Step 4 : Extract Username from JWT
     	String username = jwtService.extractUsername(jwt);
-
+    	System.out.println("Username = " + username);
+    	
     	// Step 5 : Check SecurityContext
     	if (username != null
     	        && SecurityContextHolder.getContext().getAuthentication() == null) {
@@ -65,7 +68,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     	        // Step 9 : Store Authentication in SecurityContext
     	        SecurityContextHolder.getContext().setAuthentication(authentication);
-    	        
+    	        System.out.println("Authentication Stored");
     	    }
     	}
 
