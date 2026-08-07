@@ -19,7 +19,6 @@ import com.wallet.repository.AdminRepository;
 import com.wallet.service.AdminService;
 
 import jakarta.transaction.Transactional;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @Transactional
@@ -31,6 +30,31 @@ public class AdminServiceImpl implements AdminService {
 	private final AdminRepository adminRepository;
 	
 	private final UserMapper userMapper;
+	
+	@Override
+	public List<UserSummaryResponse> getAllProfiles(int pageNo,int pageSize,String sortBy,String sortDir,String search) {
+		Sort sort = null;
+		if(sortDir.equalsIgnoreCase("ASC")) {
+			sort= Sort.by(sortBy).ascending();
+		}
+		else {
+			sort = Sort.by(sortBy).descending();
+		}
+		Pageable pageable = PageRequest.of(pageNo, pageSize,sort);
+		Page<User> page=null;
+		if(search == null || search.isBlank()) {
+			page = adminRepository.findByEnabledTrue(pageable);			
+		}
+		else {
+//			page = userRepository.findByFirstName(search,pageable);
+			page = adminRepository.searchUsers(search, pageable);
+		}
+		List<User> userList = page.getContent();
+		
+		List<UserSummaryResponse> userSummaryList =  userMapper.userSummaryList(userList);
+		
+		return userSummaryList;
+	}
 	
 	@Override
 	public UserProfileResponse updateUser(Long id, AdminUserUpdateRequest request) {
@@ -76,32 +100,7 @@ public class AdminServiceImpl implements AdminService {
 	}
 
 	
-	@Override
-	public List<UserSummaryResponse> getAllProfiles(int pageNo,int pageSize,String sortBy,String sortDir,String search) {
-		Sort sort = null;
-		if(sortDir.equalsIgnoreCase("ASC")) {
-			sort= Sort.by(sortBy).ascending();
-		}
-		else {
-			sort = Sort.by(sortBy).descending();
-		}
-		Pageable pageable = PageRequest.of(pageNo, pageSize,sort);
-		Page<User> page=null;
-		if(search == null || search.isBlank()) {
-			page = adminRepository.findByEnabledTrue(pageable);			
-		}
-		else {
-//			page = userRepository.findByFirstName(search,pageable);
-			page = adminRepository.searchUsers(search, pageable);
-		}
-		List<User> userList = page.getContent();
-		
-		List<UserSummaryResponse> userSummaryList =  userMapper.userSummaryList(userList);
-		
-		return userSummaryList;
-	}
 
 	
-    
 	
 }

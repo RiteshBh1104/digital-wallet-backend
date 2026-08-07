@@ -71,6 +71,20 @@ Completed:
 - DTO-based request and response handling
 - Entity relationship mapping for KYC module
 - Validation handling for KYC data
+
+### Day 5: Admin Panel Module
+
+Completed:
+
+- Admin dashboard APIs
+- View all users
+- Search users
+- Pagination and sorting
+- Update wallet status
+- Enable/Disable user accounts (Soft Delete)
+- Role-based authorization using Spring Security
+- Admin-specific secured endpoints
+- DTO-based request and response handling
 ---
 
 ## Entities

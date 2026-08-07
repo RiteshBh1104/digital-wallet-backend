@@ -29,6 +29,21 @@ import lombok.RequiredArgsConstructor;
 public class AdminController {
 
 	private final AdminService adminService;
+	
+	@GetMapping("/getAllProfiles")
+	@PreAuthorize("hasRole('ADMIN')")
+	public ResponseEntity<ApiResponse<List<UserSummaryResponse>>> getAllProfile(
+			@RequestParam(required = false, defaultValue = "0") int pageNo,
+			@RequestParam(required = false, defaultValue = "5") int pageSize,
+			@RequestParam(required = false, defaultValue = "id") String sortBy,
+			@RequestParam(required = false, defaultValue = "ASC") String sortDir,
+			@RequestParam(required = false) String search) {
+		List<UserSummaryResponse> userSummaryResponseList = adminService.getAllProfiles(pageNo, pageSize, sortBy,
+				sortDir, search);
+		return ResponseEntity.status(HttpStatus.OK)
+				.body(ApiResponse.responseCreated("List of Users", userSummaryResponseList));
+	}
+	
 
 	@PreAuthorize("hasRole('ADMIN')")
 	@PatchMapping("/update/{id}")
@@ -52,17 +67,4 @@ public class AdminController {
 		return ResponseEntity.ok(ApiResponse.responseCreated("User Deleted Successfully", null));
 	}
 
-	@GetMapping("/getAllProfiles")
-	@PreAuthorize("hasRole('ADMIN')")
-	public ResponseEntity<ApiResponse<List<UserSummaryResponse>>> getAllProfile(
-			@RequestParam(required = false, defaultValue = "0") int pageNo,
-			@RequestParam(required = false, defaultValue = "2") int pageSize,
-			@RequestParam(required = false, defaultValue = "id") String sortBy,
-			@RequestParam(required = false, defaultValue = "ASC") String sortDir,
-			@RequestParam(required = false) String search) {
-		List<UserSummaryResponse> userSummaryResponseList = adminService.getAllProfiles(pageNo, pageSize, sortBy,
-				sortDir, search);
-		return ResponseEntity.status(HttpStatus.OK)
-				.body(ApiResponse.responseCreated("List of Users", userSummaryResponseList));
-	}
 }
