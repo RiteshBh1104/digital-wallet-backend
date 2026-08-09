@@ -76,7 +76,7 @@ public class KycServiceImpl implements KycService {
 	            .build();
 
 	    user.setKyc(kyc);
-
+	    user.setWalletStatus(WalletStatus.ACTIVE);
 	    Wallet wallet = user.getWallet();
 	    wallet.setWalletStatus(WalletStatus.ACTIVE);
 

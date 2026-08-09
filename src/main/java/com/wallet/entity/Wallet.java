@@ -58,15 +58,14 @@ public class Wallet {
 	@Builder.Default
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
-	private WalletStatus walletStatus = WalletStatus.ACTIVE;
+	private WalletStatus walletStatus = WalletStatus.PENDING;
 
 	@CreationTimestamp
 	@Column(name="created_at", updatable = false)
 	private LocalDateTime createdAt;
 	
-	@UpdateTimestamp
-	@Column(name="updated_at", updatable = true)
-	private LocalDateTime updatedAt;
+	@Column(name="last_transfer_at")
+	private LocalDateTime lastTransferAt;
 
 	@OneToOne(fetch = FetchType.LAZY)
 	@JoinColumn(

@@ -25,5 +25,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
 	Page<User> findByFirstName(String search, Pageable pageable);
 
+	Optional<User> findByIdAndEnabledTrue(String receiverId);
+
 
 }
