@@ -87,33 +87,28 @@ Completed:
 - DTO-based request and response handling
 ---
 
-## Entities
+### Day 6: Wallet Module
 
-- User
-- Wallet
-- Address
-- KYC
-- Transaction
+Completed:
 
----
-
-## Project Structure
-
-```text
-src
-└── main
-    └── java
-        └── com
-            └── wallet
-                ├── config
-                ├── controller
-                ├── dto
-                │   ├── request
-                │   └── response
-                ├── entity
-                ├── enums
-                ├── exception
-                ├── mapper
-                ├── repository
-                └── service
-                    └── impl
+* Wallet profile API
+* Check wallet balance
+* Add money to wallet
+* Send money between wallets
+* Receiver wallet validation
+* Insufficient balance validation
+* Daily transfer limit validation
+* Daily transferred amount tracking
+* Self-transfer prevention
+* Wallet freeze/unfreeze functionality
+* Wallet status validation
+* Transaction record creation for successful transfers
+* Reference number generation for transactions
+* Transactional wallet operations using `@Transactional`
+* Spring Scheduler configuration
+* Automated daily transfer-limit reset
+* Daily transferred amount reset
+* `lastTransferAt` tracking for wallet transfers
+* Scheduled JPQL update query using `@Modifying`
+* Transaction management for scheduled database updates using `@Transactional`
+* Automated recurring wallet-limit management
