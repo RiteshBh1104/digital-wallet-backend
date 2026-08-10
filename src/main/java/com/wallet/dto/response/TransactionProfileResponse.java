@@ -15,11 +15,14 @@ import lombok.Setter;
 @AllArgsConstructor
 @Builder
 public class TransactionProfileResponse {
-    private String receiverFirstName;
-    private String receiverLastName;
-    private String receiverEmail;
 
-    private BigDecimal amount;
-    private LocalDateTime createdAt;
-    private String referenceNumber;
+	private String senderName;
+	private String senderEmail;
+
+	private String receiverName;
+	private String receiverEmail;
+
+	private BigDecimal amount;
+	private LocalDateTime createdAt;
+	private String referenceNumber;
 }
