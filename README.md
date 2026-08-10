@@ -112,3 +112,26 @@ Completed:
 * Scheduled JPQL update query using `@Modifying`
 * Transaction management for scheduled database updates using `@Transactional`
 * Automated recurring wallet-limit management
+---
+
+
+### Day 7: Transaction Module
+
+Completed:
+
+* Send transaction history API
+* Received transaction history API
+* Complete transaction history API
+* Transactions between two users API
+* Search transactions using email or phone number
+* Pagination for transaction history
+* Sorting support for transaction records
+* Search support for transaction records
+* Sender details in transaction response
+* Receiver details in transaction response
+* Transaction amount and timestamp
+* Unique transaction reference number
+* JPQL-based transaction queries
+* DTO projection for transaction responses
+* Send and receive transaction filtering based on wallet relationships
+* User-specific transaction history using the authenticated user
