@@ -1,6 +1,7 @@
 package com.wallet.dto.response;
 
 import java.math.BigDecimal;
+
 import java.time.LocalDateTime;
 
 import com.wallet.enums.PaymentStatus;
@@ -18,12 +19,14 @@ import lombok.Setter;
 @Builder
 public class WalletTransactionRecord {
 
-	PaymentStatus paymentStatus;
-	Long senderId;
-	String senderName;
-	Long receiverId;
-	String receiverName;
-	BigDecimal availableBalance;
-	LocalDateTime dateTime;
-	
+    private PaymentStatus paymentStatus;
+
+    private Long senderId;
+    private String senderName;
+
+    private Long receiverId;
+    private String receiverName;
+
+    private BigDecimal availableBalance;
+    private LocalDateTime dateTime;
 }

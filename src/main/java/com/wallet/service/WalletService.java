@@ -14,5 +14,7 @@ public interface WalletService {
 
 	WalletSummaryResponse addMoney(WalletAddMoney amount);
 
-	WalletTransactionRecord sendMoney(WalletSendMoney amount);
+	String sendMoney(WalletSendMoney amount);
+	
+	WalletTransactionRecord verifyOtp(String Otp);
 }

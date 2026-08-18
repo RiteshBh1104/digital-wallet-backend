@@ -2,6 +2,7 @@ package com.wallet.controller;
 
 import org.springframework.http.ResponseEntity;
 
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,6 +19,7 @@ import com.wallet.service.WalletService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+
 
 @RestController
 @RequestMapping("/wallet")
@@ -51,10 +53,17 @@ public class WalletController {
 	
 	
 	@PostMapping("/sendMoney")
-	public ResponseEntity<ApiResponse<WalletTransactionRecord>> sendMoney(@Valid @RequestBody WalletSendMoney request) {
-		WalletTransactionRecord walletResponse = walletService.sendMoney(request);
+	public ResponseEntity<ApiResponse<String>> sendMoney(@Valid @RequestBody WalletSendMoney request) {
+		String otp = walletService.sendMoney(request);
+
+		return ResponseEntity.ok(ApiResponse.responseCreated("One Time Password ", otp));
+	}
+
+	
+	@PostMapping("/verifyOtp")
+	public ResponseEntity<ApiResponse<WalletTransactionRecord>> test(@RequestBody VerifyOtpRequest verifyOtpRequest) {
+		WalletTransactionRecord walletResponse = walletService.verifyOtp(verifyOtpRequest.getOtp());
 
 		return ResponseEntity.ok(ApiResponse.responseCreated("Amount deducted successfully ", walletResponse));
 	}
-		
 }

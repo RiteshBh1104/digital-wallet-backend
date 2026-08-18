@@ -18,7 +18,7 @@ import lombok.Setter;
 public class WalletSendMoney {
 	
 	@Positive
-	String receiverId;
+	Long receiverId;
 	
 	@Positive
 	@NotNull
@@ -28,3 +28,4 @@ public class WalletSendMoney {
 	String remarks = null;
 	
 }
+
