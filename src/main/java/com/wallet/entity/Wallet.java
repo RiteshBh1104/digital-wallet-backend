@@ -66,6 +66,10 @@ public class Wallet {
 	
 	@Column(name="last_transfer_at")
 	private LocalDateTime lastTransferAt;
+	
+	@Column(name = "transfer_limit", nullable = false)
+	@Builder.Default
+	private BigDecimal transferLimit = new BigDecimal("10000.00");
 
 	@OneToOne(fetch = FetchType.LAZY)
 	@JoinColumn(

@@ -34,7 +34,6 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 
-
 @Service
 @Transactional
 @RequiredArgsConstructor
@@ -47,7 +46,9 @@ public class WalletServiceImpl implements WalletService {
 	private final TransactionRepository transactionRepository;
 	
 	private final OtpService otpService;
-
+	
+	private final EmailService emailService;
+	
 	private final User userDetail() {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 		CustomUserDetails customeUser = (CustomUserDetails) authentication.getPrincipal();
@@ -59,7 +60,7 @@ public class WalletServiceImpl implements WalletService {
 		User user = userDetail();
 		Wallet wallet = walletRepository.findByUserIdAndUserEnabledTrue(user.getId())
 				.orElseThrow(() -> new ResourceNotFoundException("Wallet is not Activated Check Kyc once "));
-
+		
 		return WalletProfileResponse
 				.builder()
 				.balance(wallet.getBalance())
@@ -71,6 +72,7 @@ public class WalletServiceImpl implements WalletService {
 				.build();
 	}
 
+	
 	@Override
 	public WalletSummaryResponse checkBalance() {
 
@@ -83,19 +85,29 @@ public class WalletServiceImpl implements WalletService {
 				.userName(user.getFirstName() + " " + user.getLastName()).walletId(wallet.getId()).build();
 	}
 
+	
 	@Override
 	public WalletSummaryResponse addMoney(WalletAddMoney amount) {
 		User user = userDetail();
-
+		
+		otpService.checkAndSetIdempotency(user.getId(), amount.getIdempotencyKey());
+		
 		Wallet wallet = walletRepository.findByUserIdAndUserEnabledTrue(user.getId())
 				.orElseThrow(() -> new ResourceNotFoundException("Wallet is not Activated Check Kyc once "));
-
+		
 		wallet.setBalance(wallet.getBalance().add(amount.getAmount()));
-
+		
+	    emailService.sendEmail(
+	            user.getEmail(),
+	            "Money Added",
+	            "₹" + amount.getAmount() + " added to your wallet.\nNew Balance: ₹" + wallet.getBalance()
+	        );
 		return WalletSummaryResponse.builder().balance(wallet.getBalance()).email(user.getEmail())
 				.userName(user.getFirstName() + " " + user.getLastName()).walletId(wallet.getId()).build();
 	}
 
+	
+	
 	@Override
 	public String sendMoney(WalletSendMoney request) {
 		User sender = userDetail();
@@ -109,6 +121,8 @@ public class WalletServiceImpl implements WalletService {
 		Wallet receiverWallet = walletRepository.findByUserIdAndUserEnabledTrue(receiver.getId())
 				.orElseThrow(() -> new ResourceNotFoundException("Receiver Wallet is not Activated"));
 
+		otpService.checkAndSetIdempotency(sender.getId(), request.getIdempotencyKey());
+		
 		if (sender.getId().equals(receiver.getId())) {
 			throw new BadRequestException("User Id and Reciever Id can't be same");
 		}
@@ -132,8 +146,9 @@ public class WalletServiceImpl implements WalletService {
 		return otpService.saveOtp(pendingTransfer);
 		}
 
+
+	
 	@Override
-	@Transactional
 	public WalletTransactionRecord verifyOtp(String otp) {
 
 	    User user = userDetail();
@@ -143,6 +158,9 @@ public class WalletServiceImpl implements WalletService {
 	                    "userId:" + user.getId(),
 	                    otp
 	            );
+
+	    // OTP + pending transfer remove after successful transfer 
+	    otpService.deleteOtp("userId:" + user.getId());
 
 	    User sender = userRepository.findByIdAndEnabledTrue(
 	            pendingTransfer.getSenderId()
@@ -154,17 +172,37 @@ public class WalletServiceImpl implements WalletService {
 	    ).orElseThrow(() ->
 	            new ResourceNotFoundException("Receiver not found"));
 
-	    Wallet senderWallet = walletRepository.findById(
-	            pendingTransfer.getSenderWalletId()
-	    ).orElseThrow(() ->
-	            new ResourceNotFoundException("Sender wallet not found"));
+	    // --- DEADLOCK PREVENTION: Sort Wallet IDs to Lock in Ascending Order ---
+	    Long senderWalletId = pendingTransfer.getSenderWalletId();
+	    Long receiverWalletId = pendingTransfer.getReceiverWalletId();
 
-	    Wallet receiverWallet = walletRepository.findById(
-	            pendingTransfer.getReceiverWalletId()
-	    ).orElseThrow(() ->
-	            new ResourceNotFoundException("Receiver wallet not found"));
+	    Wallet senderWallet;
+	    Wallet receiverWallet;
+
+	    if (senderWalletId.compareTo(receiverWalletId) < 0) {
+	        senderWallet = walletRepository.findByIdWithLock(senderWalletId)
+	                .orElseThrow(() -> new ResourceNotFoundException("Sender wallet not found"));
+	        receiverWallet = walletRepository.findByIdWithLock(receiverWalletId)
+	                .orElseThrow(() -> new ResourceNotFoundException("Receiver wallet not found"));
+	    } else {
+	        receiverWallet = walletRepository.findByIdWithLock(receiverWalletId)
+	                .orElseThrow(() -> new ResourceNotFoundException("Receiver wallet not found"));
+	        senderWallet = walletRepository.findByIdWithLock(senderWalletId)
+	                .orElseThrow(() -> new ResourceNotFoundException("Sender wallet not found"));
+	    }
+
 	    BigDecimal amount = pendingTransfer.getAmount();
 
+	    // --- DOUBLE CHECK: Re-validate Limit and Balance under Pessimistic Lock ---
+	    if (senderWallet.getDailyTransferLimit().compareTo(amount) < 0) {
+	        throw new DailyTransferLimitExceedException("Your remaining daily transfer limit is " + senderWallet.getDailyTransferLimit());
+	    }
+
+	    if (senderWallet.getBalance().compareTo(amount) < 0) {
+	        throw new InsufficientBalanceException("Sorry your current balance is " + senderWallet.getBalance());
+	    }
+
+	    // Balance & Limit updates
 	    senderWallet.setBalance(
 	            senderWallet.getBalance().subtract(amount)
 	    );
@@ -194,9 +232,14 @@ public class WalletServiceImpl implements WalletService {
 	            .build();
 
 	    transactionRepository.save(transaction);
+	    
+	    emailService.sendEmail(
+	            sender.getEmail(),
+	            "Money Sent",
+	            "₹" + amount + " sent to " + receiver.getFirstName() + " " + receiver.getLastName() +
+	            "\nNew Balance: ₹" + senderWallet.getBalance()
+	        );
 
-	    // OTP + pending transfer remove after successful transfer
-	    otpService.deleteOtp("userId:" + user.getId());
 	    return WalletTransactionRecord.builder()
 	            .senderId(sender.getId())
 	            .senderName(sender.getFirstName() + " " + sender.getLastName())
@@ -206,7 +249,6 @@ public class WalletServiceImpl implements WalletService {
 	            .paymentStatus(PaymentStatus.SUCCESSFULL)
 	            .dateTime(LocalDateTime.now())
 	            .build();
-	}
-	
+	}	
 	
 }

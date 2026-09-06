@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.wallet.dto.request.VerifyOtpRequest;
 import com.wallet.dto.request.WalletAddMoney;
 import com.wallet.dto.request.WalletSendMoney;
 import com.wallet.dto.response.ApiResponse;

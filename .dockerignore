@@ -1,0 +1,7 @@
+.git
+.mvn
+target
+*.md
+Dockerfile
+docker-compose.yml
+.env

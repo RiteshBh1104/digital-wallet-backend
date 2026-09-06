@@ -1,4 +1,4 @@
-package com.wallet.controller;
+package com.wallet.dto.request;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
